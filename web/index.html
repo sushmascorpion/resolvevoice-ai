@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResolveVoice AI · Support workspace</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span class="mark" data-icon="wave"></span>ResolveVoice<span>AI</span></div>
+  <nav aria-label="Main"><button id="home" class="selected"><i data-icon="grid"></i>Workspace</button><button id="past"><i data-icon="history"></i>Session history</button></nav>
+  <div class="health"><span id="connection"><b></b>Connecting</span><button class="round" id="help" aria-label="Workspace help"><i data-icon="help"></i></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1>Support workspace</h1><span class="demo"><i data-icon="flask"></i>Synthetic data</span></div>
+<div id="notice" role="alert" hidden></div>
+<div id="workspace">
+<div class="layout">
+  <div class="stack">
+    <section class="hero box">
+      <div class="heroBar"><span class="status"><b></b><span id="phase" role="status">Ready</span></span>
+      <div class="switch"><button id="voice" class="chosen"><i data-icon="mic"></i>Voice</button><button id="text"><i data-icon="chat"></i>Text</button></div></div>
+      <div id="summary" hidden aria-live="polite"></div>
+      <div class="art" aria-hidden="true"><canvas id="waves"></canvas><div class="halo"><canvas id="orb" width="520" height="520"></canvas><i data-icon="wave"></i></div></div>
+      <div class="controls">
+        <h2 id="callTitle">How can I help?</h2>
+        <p id="hint">Start a call and describe your IT issue.</p>
+        <div class="actions"><button id="primary" disabled></button><button id="mute" class="round" aria-label="Mute microphone" title="Mute microphone"><i data-icon="mic"></i></button></div>
+      </div>
+    </section>
+    <section class="box feed">
+      <div class="tabs"><button class="selected" id="transcript"><i data-icon="lines"></i>Transcript</button><button id="guidance"><i data-icon="list"></i>Guidance<span id="count"></span></button><span class="clock"><i data-icon="clock"></i><span id="timer">00:00</span></span></div>
+      <div id="conversation" aria-live="polite"></div>
+      <form id="send" hidden><input id="reply" aria-label="Your reply" maxlength="1000" autocomplete="off" placeholder="Type your reply…"><button aria-label="Send reply"><i data-icon="send"></i></button></form>
+    </section>
+  </div>
+  <aside class="stack">
+    <section class="box details">
+      <h2><i data-icon="pulse"></i>Session details</h2>
+      <dl>
+        <div><dt><i data-icon="user"></i>Employee eligibility</dt><dd id="eligibility"></dd></div>
+        <div><dt><i data-icon="shield"></i>Verification <small>Simulated</small></dt><dd id="verified"></dd></div>
+        <div><dt><i data-icon="target"></i>Intent</dt><dd id="intent"></dd></div>
+        <div><dt><i data-icon="route"></i><span id="agentLabel">Active agent</span></dt><dd id="agent"></dd></div>
+        <div><dt><i data-icon="check"></i>Resolution</dt><dd id="outcome"></dd></div>
+      </dl>
+    </section>
+    <section class="box trace">
+      <div class="tabs"><button class="selected" id="timeline"><i data-icon="branch"></i>Workflow</button><button id="evidence"><i data-icon="db"></i>MCP evidence</button></div>
+      <div id="events"></div>
+    </section>
+  </aside>
+</div>
+<div class="sectionTitle"><h2>Support specialists</h2><span><i data-icon="route"></i>Automatic routing</span></div>
+<div id="cards"></div>
+</div>
+<section id="history" class="box" hidden></section>
+</main>
+<dialog aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button class="round" id="close" aria-label="Close dialog"><i data-icon="x"></i></button></div><div id="info"></div></dialog>
+<dialog id="confirmCall" aria-labelledby="confirmTitle" aria-describedby="disclosures">
+  <div class="invite"><span class="mark" data-icon="wave"></span><h2 id="confirmTitle">Ready when you are.</h2></div>
+  <div id="disclosures">
+    <div><i data-icon="mic"></i><p>This call uses the microphone and speakers on this computer. Headphones help prevent echo.</p></div>
+    <div><i data-icon="shield"></i><p>Use synthetic data only. Never share real passwords, codes or personal details.</p></div>
+    <div><i data-icon="pulse"></i><p>ElevenLabs and OpenAI process this call. API usage may incur charges.</p></div>
+  </div>
+  <div class="choices"><button id="cancelCall" autofocus>Cancel</button><button id="acceptCall"><i data-icon="phone"></i>Start Conversation</button></div>
+</dialog>
+</body></html>
